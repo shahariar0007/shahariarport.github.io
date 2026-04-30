@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Md. Shaharia Hossen — Portfolio</title>
+
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <meta name="color-scheme" content="light dark">
+
+  <style>
+    :root{
+      --radius: 14px;
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.03);
+      --text: #e6eef6;
+      --muted: #bcd3e6;
+      --accent-dark: #38bdf8; /* accent for dark */
+      --accent-light: #0284c7; /* accent for light */
+      --glass-blur: 10px;
+      --glass-sat: 120%;
+      --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --glass-border-2: rgba(255,255,255,0.04);
+      --bg-gradient: linear-gradient(135deg, rgba(3,7,18,1) 0%, rgba(6,12,30,1) 100%);
+      --link-hover: rgba(255,255,255,0.06);
+      --max-width: 1200px;
+      --glass-elev: 0 8px 30px rgba(2,6,23,0.6);
+      --focus: 3px solid rgba(56,189,248,0.18);
+    }
+
+    /* Light theme overrides */
+    .theme-light{
+      --glass-bg: rgba(255,255,255,0.6);
+      --glass-border: rgba(0,0,0,0.06);
+      --card-bg: rgba(255,255,255,0.85);
+      --text: #04263a;
+      --muted: #234a5f;
+      --accent-dark: #0284c7;
+      --accent-light: #0284c7;
+      --bg-gradient: linear-gradient(135deg, #e6f6ff 0%, #eaf6ff 100%);
+      --shadow: 0 8px 24px rgba(2,6,23,0.06);
+      --glass-border-2: rgba(2,6,23,0.06);
+      --glass-elev: 0 6px 18px rgba(2,6,23,0.06);
+      --link-hover: rgba(2,132,199,0.06);
+      --focus: 3px solid rgba(2,132,199,0.12);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: var(--bg-gradient);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:2.5rem 1.25rem;
+    }
+
+    /* NAVBAR */
+    header.navbar{
+      position:fixed;
+      top:16px;
+      left:50%;
+      transform:translateX(-50%);
+      width:calc(100% - 32px);
+      max-width:var(--max-width);
+      z-index:1000;
+      border-radius:12px;
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border-2);
+      box-shadow:var(--glass-elev);
+    }
+
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      padding:0.6rem 1rem;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:0.75rem;
+      margin-right:auto;
+    }
+
+    .brand img{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.06);
+    }
+
+    .brand h1{
+      font-size:1rem;
+      margin:0;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+
+    nav.primary{
+      display:flex;
+      gap:0.5rem;
+      align-items:center;
+    }
+
+    nav.primary a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:0.5rem 0.6rem;
+      border-radius:8px;
+      font-weight:600;
+      font-size:0.92rem;
+      transition:all 180ms ease;
+    }
+
+    nav.primary a:hover{
+      color:var(--text);
+      background:var(--link-hover);
+    }
+
+    nav.primary a.active{
+      color:var(--text);
+      background: linear-gradient(90deg, rgba(56,189,248,0.12), rgba(2,132,199,0.08));
+      box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+    }
+
+    .nav-actions{
+      display:flex;
+      gap:0.5rem;
+      align-items:center;
+      margin-left:0.5rem;
+    }
+
+    .btn-icon{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      background:transparent;
+      border:1px solid var(--glass-border);
+      color:var(--muted);
+      cursor:pointer;
+      transition:all 160ms ease;
+    }
+
+    .btn-icon:hover{
+      transform:translateY(-2px);
+      color:var(--text);
+      background:var(--link-hover);
+    }
+
+    /* Mobile nav */
+    .hamburger{
+      display:none;
+      background:transparent;
+      border:0;
+      color:var(--muted);
+      font-size:1.1rem;
+      padding:0.4rem;
+      border-radius:8px;
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:2rem;
+      align-items:center;
+      padding-top:110px;
+      padding-bottom:3rem;
+    }
+
+    .hero-left{
+      max-width:720px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      gap:0.5rem;
+      align-items:center;
+      background:linear-gradient(90deg, rgba(56,189,248,0.12), rgba(2,132,199,0.06));
+      color:var(--accent-dark);
+      padding:0.35rem 0.6rem;
+      border-radius:999px;
+      font-weight:700;
+      font-size:0.85rem;
+      margin-bottom:1rem;
+    }
+
+    .hero h2{
+      margin:0 0 0.5rem 0;
+      font-size:2.1rem;
+      line-height:1.02;
+      letter-spacing:-0.6px;
+    }
+
+    .typing{
+      display:inline-block;
+      color:var(--accent-dark);
+      font-weight:700;
+    }
+
+    .hero p.lead{
+      margin-top:1rem;
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.6;
+      max-width:70ch;
+    }
+
+    .hero-cta{
+      margin-top:1.6rem;
+      display:flex;
+      gap:0.75rem;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:0.6rem;
+      padding:0.7rem 1rem;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      color:var(--text);
+      background:linear-gradient(90deg,var(--accent-dark),var(--accent-light));
+      box-shadow: 0 8px 30px rgba(2,6,23,0.18);
+      text-decoration:none;
+    }
+
+    .btn.ghost{
+      background:transparent;
+      border:1px solid var(--glass-border);
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    /* Hero right card */
+    .profile-card{
+      background:var(--card-bg);
+      border-radius:16px;
+      padding:1.25rem;
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      border:1px solid var(--glass-border);
+      box-shadow:var(--glass-elev);
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+    }
+
+    .profile-card img{
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid rgba(255,255,255,0.06);
+      box-shadow:0 8px 30px rgba(2,6,23,0.28);
+    }
+
+    .profile-card h3{
+      margin:0.5rem 0 0.25rem 0;
+      font-size:1.05rem;
+    }
+
+    .profile-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    /* Sections */
+    section{
+      margin-top:2.5rem;
+      padding:2rem 0;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:0.75rem;
+      margin-bottom:1rem;
+    }
+
+    .section-title h3{
+      margin:0;
+      font-size:1.15rem;
+    }
+
+    .glass-grid{
+      display:grid;
+      gap:1rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+
+    .card{
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      padding:1rem;
+      border:1px solid var(--glass-border);
+      box-shadow:var(--glass-elev);
+      transition:transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow: 0 18px 40px rgba(2,6,23,0.18);
+    }
+
+    .card h4{
+      margin:0 0 0.5rem 0;
+      font-size:1rem;
+    }
+
+    .tags{
+      display:flex;
+      gap:0.5rem;
+      flex-wrap:wrap;
+      margin-top:0.75rem;
+    }
+
+    .tag{
+      background:linear-gradient(90deg, rgba(56,189,248,0.08), rgba(2,132,199,0.04));
+      color:var(--accent-dark);
+      padding:0.35rem 0.6rem;
+      border-radius:999px;
+      font-weight:700;
+      font-size:0.82rem;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Skills grid */
+    .skills-grid{
+      display:grid;
+      gap:1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+
+    .skill{
+      display:flex;
+      gap:0.75rem;
+      align-items:center;
+    }
+
+    .skill .icon{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-size:1.25rem;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+    }
+
+    .skill .meta h5{
+      margin:0;
+      font-size:0.98rem;
+    }
+
+    .skill .meta p{
+      margin:0.25rem 0 0 0;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    .skill-tags{
+      margin-top:0.6rem;
+      display:flex;
+      gap:0.5rem;
+      flex-wrap:wrap;
+    }
+
+    .skill-tags .pill{
+      background:transparent;
+      border:1px dashed var(--glass-border);
+      padding:0.35rem 0.5rem;
+      border-radius:999px;
+      font-size:0.82rem;
+      color:var(--muted);
+    }
+
+    /* Projects */
+    .project-card{
+      display:flex;
+      gap:1rem;
+      align-items:flex-start;
+    }
+
+    .project-card .picon{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-size:1.25rem;
+      background:linear-gradient(90deg,var(--accent-dark),var(--accent-light));
+      color:#04263a;
+      flex-shrink:0;
+    }
+
+    .project-card p{
+      margin:0.35rem 0 0 0;
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    .projects-footer{
+      margin-top:1rem;
+      display:flex;
+      justify-content:flex-end;
+    }
+
+    /* Certifications */
+    .cert-grid{
+      display:grid;
+      gap:1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+
+    .cert{
+      display:flex;
+      gap:0.75rem;
+      align-items:center;
+    }
+
+    .cert .badge{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-size:1.1rem;
+      background:linear-gradient(90deg,var(--accent-dark),var(--accent-light));
+      color:#04263a;
+    }
+
+    .cert .meta p{
+      margin:0.25rem 0 0 0;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    /* Journey */
+    .journey-grid{
+      display:grid;
+      gap:1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+
+    .journey .status{
+      display:inline-flex;
+      gap:0.4rem;
+      align-items:center;
+      padding:0.25rem 0.5rem;
+      border-radius:999px;
+      font-weight:700;
+      font-size:0.82rem;
+      color:var(--text);
+      background:linear-gradient(90deg,var(--accent-dark),var(--accent-light));
+    }
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      gap:1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+
+    .contact-item{
+      display:flex;
+      gap:0.75rem;
+      align-items:center;
+    }
+
+    .contact-item .ci{
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-size:1.1rem;
+      background:linear-gradient(90deg, rgba(56,189,248,0.12), rgba(2,132,199,0.06));
+      color:var(--accent-dark);
+    }
+
+    .contact-actions{
+      margin-top:1rem;
+      display:flex;
+      gap:0.75rem;
+      flex-wrap:wrap;
+    }
+
+    /* Footer */
+    footer{
+      margin-top:3rem;
+      padding:2rem 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{
+        grid-template-columns: 1fr;
+        padding-top:90px;
+      }
+
+      .profile-card{
+        flex-direction:row;
+        justify-content:flex-start;
+        text-align:left;
+      }
+
+      .brand h1{display:none;}
+      .hamburger{display:inline-flex;}
+      nav.primary{display:none;}
+    }
+
+    @media (max-width:520px){
+      .nav-inner{padding:0.5rem;}
+      .brand img{width:40px;height:40px;}
+      .hero h2{font-size:1.6rem;}
+      .profile-card img{width:110px;height:110px;}
+    }
+
+    /* Focus states */
+    a:focus, button:focus, .btn-icon:focus{
+      outline:none;
+      box-shadow:var(--focus);
+      border-radius:10px;
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted);}
+    .small{font-size:0.9rem;}
+    .center{display:flex;align-items:center;justify-content:center;}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  </style>
+</head>
+<body>
+  <header class="navbar" role="banner" aria-label="Primary">
+    <div class="nav-inner container" role="navigation" aria-label="Main navigation">
+      <div class="brand" aria-hidden="false">
+        <img src="profile.jpg" alt="Md. Shaharia Hossen profile photo">
+        <div>
+          <h1>Md. Shaharia Hossen</h1>
+          <div class="small muted">ETE Undergrad · Data Analyst</div>
+        </div>
+      </div>
+
+      <button class="hamburger" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="primary" id="primaryNav">
+        <a href="#home" data-target="home" class="nav-link">Home</a>
+        <a href="#about" data-target="about" class="nav-link">About</a>
+        <a href="#skills" data-target="skills" class="nav-link">Skills</a>
+        <a href="#projects" data-target="projects" class="nav-link">Projects</a>
+        <a href="#certifications" data-target="certifications" class="nav-link">Certificates</a>
+        <a href="#journey" data-target="journey" class="nav-link">Journey</a>
+        <a href="#contact" data-target="contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon" id="themeToggle" aria-label="Toggle dark or light theme" title="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+        </button>
+        <a class="btn-icon" href="https://github.com/shahariar0007" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="container hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="eyebrow" aria-hidden="true">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>ETE Undergrad @ RUET</span>
+        </div>
+
+        <h2 id="hero-heading">Md. Shaharia Hossen — <span class="typing" id="typing"></span></h2>
+
+        <p class="lead">ETE undergrad @ RUET (3rd sem) | Data Analyst · YouTuber · Debater | Building tech & sharing knowledge.</p>
+
+        <div class="hero-cta" role="group" aria-label="Primary actions">
+          <a class="btn" href="https://github.com/shahariar0007" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <a class="btn" href="https://youtube.com/@SmarterDotcom" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-youtube"></i> YouTube
+          </a>
+          <a class="btn ghost" href="#contact">
+            <i class="fa-solid fa-envelope"></i> Contact
+          </a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile card">
+        <img src="profile.jpg" alt="Md. Shaharia Hossen">
+        <div>
+          <h3>Md. Shaharia Hossen</h3>
+          <p class="muted">3rd-sem ETE @ RUET — Data Analyst & Content Creator</p>
+          <div style="margin-top:0.6rem;display:flex;gap:0.5rem;justify-content:center;">
+            <a class="btn ghost" href="https://github.com/shahariar0007" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a class="btn ghost" href="https://youtube.com/@SmarterDotcom" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel">
+              <i class="fa-brands fa-youtube"></i> YouTube
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="container" aria-labelledby="about-title">
+      <div class="section-title">
+        <h3 id="about-title">About</h3>
+      </div>
+
+      <div class="glass-grid">
+        <div class="card">
+          <h4>Passionate ETE Student</h4>
+          <p class="muted">I am a 3rd-semester ETE student at RUET, Rajshahi. I bridge hardware and software, exploring data, electronics, and full-stack web. I run the YouTube channel <strong>Smarter Dotcom</strong>, work as a home tutor, and volunteer with the RUET Debating Club.</p>
+
+          <div class="tags" aria-hidden="false" style="margin-top:1rem;">
+            <span class="tag">Kazla Rajshahi</span>
+            <span class="tag">RUET ETE</span>
+            <span class="tag">Home Tutor</span>
+            <span class="tag">Debating Club</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Quick Facts</h4>
+          <div style="margin-top:0.6rem;">
+            <p class="muted">I enjoy turning data into stories, building accessible websites, and creating educational videos. I tutor STEM subjects and actively participate in debating and campus activities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="container" aria-labelledby="skills-title">
+      <div class="section-title">
+        <h3 id="skills-title">Skills</h3>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card skill">
+          <div class="icon" aria-hidden="true"><i class="fa-brands fa-html5"></i></div>
+          <div class="meta">
+            <h5>Languages & Web</h5>
+            <p class="muted">HTML, CSS, JavaScript, Python, C++, WordPress</p>
+            <div class="skill-tags">
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">Python</span>
+              <span class="pill">C++</span>
+              <span class="pill">WordPress</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <div class="icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="meta">
+            <h5>Data & Visualization</h5>
+            <p class="muted">Pandas, Matplotlib, Seaborn, Data Analysis, Tableau basics</p>
+            <div class="skill-tags">
+              <span class="pill">Pandas</span>
+              <span class="pill">Matplotlib</span>
+              <span class="pill">Seaborn</span>
+              <span class="pill">Data Analysis</span>
+              <span class="pill">Tableau</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <div class="icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
+          <div class="meta">
+            <h5>Electronics & Tools</h5>
+            <p class="muted">Circuit Design, Arduino, MATLAB, LTspice</p>
+            <div class="skill-tags">
+              <span class="pill">Circuit Design</span>
+              <span class="pill">Arduino</span>
+              <span class="pill">MATLAB</span>
+              <span class="pill">LTspice</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <div class="icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></div>
+          <div class="meta">
+            <h5>Soft Skills</h5>
+            <p class="muted">Debate, Public Speaking, Problem Solving, Team Leadership, Content Creation</p>
+            <div class="skill-tags">
+              <span class="pill">Debate</span>
+              <span class="pill">Public Speaking</span>
+              <span class="pill">Problem Solving</span>
+              <span class="pill">Leadership</span>
+              <span class="pill">Content Creation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container" aria-labelledby="projects-title">
+      <div class="section-title">
+        <h3 id="projects-title">Projects</h3>
+      </div>
+
+      <div class="glass-grid">
+        <article class="card project-card" aria-labelledby="p1">
+          <div class="picon" aria-hidden="true"><i class="fa-solid fa-chart-area"></i></div>
+          <div>
+            <h4 id="p1">Real‑life Data Visualization</h4>
+            <p class="muted">Python, Seaborn, Jupyter — visualizing real datasets to extract insights and present clear narratives.</p>
+          </div>
+        </article>
+
+        <article class="card project-card" aria-labelledby="p2">
+          <div class="picon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+          <div>
+            <h4 id="p2">Research Review Poster Project</h4>
+            <p class="muted">Next‑Gen Wireless Communication — poster and review prepared for CARSIT conference.</p>
+          </div>
+        </article>
+
+        <article class="card project-card" aria-labelledby="p3">
+          <div class="picon" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <h4 id="p3">Portfolio Website</h4>
+            <p class="muted">This portfolio — built with modern HTML, CSS, and JavaScript focusing on accessibility and performance.</p>
+          </div>
+        </article>
+
+        <article class="card project-card" aria-labelledby="p4">
+          <div class="picon" aria-hidden="true"><i class="fa-brands fa-wordpress"></i></div>
+          <div>
+            <h4 id="p4">Full Website using WordPress</h4>
+            <p class="muted">End-to-end WordPress site development; Coursera-certified project demonstrating CMS workflows.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="projects-footer">
+        <a class="btn ghost" href="https://github.com/shahariar0007" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github"></i> See more on GitHub
+        </a>
+      </div>
+    </section>
+
+    <section id="certifications" class="container" aria-labelledby="certs-title">
+      <div class="section-title">
+        <h3 id="certs-title">Certifications</h3>
+      </div>
+
+      <div class="cert-grid">
+        <div class="card cert" aria-labelledby="c1">
+          <div class="badge" aria-hidden="true"><i class="fa-solid fa-award"></i></div>
+          <div class="meta">
+            <h4 id="c1">Research Paper Writing + Poster</h4>
+            <p class="muted">CARSIT — Apr 2026 · ID R-262124</p>
+          </div>
+        </div>
+
+        <div class="card cert" aria-labelledby="c2">
+          <div class="badge" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
+          <div class="meta">
+            <h4 id="c2">Growth Mindset</h4>
+            <p class="muted">BYLCx — Jan 2026</p>
+          </div>
+        </div>
+
+        <div class="card cert" aria-labelledby="c3">
+          <div class="badge" aria-hidden="true"><i class="fa-solid fa-database"></i></div>
+          <div class="meta">
+            <h4 id="c3">Data Analyst</h4>
+            <p class="muted">Brit College — Dec 2025</p>
+          </div>
+        </div>
+
+        <div class="card cert" aria-labelledby="c4">
+          <div class="badge" aria-hidden="true"><i class="fa-brands fa-wordpress"></i></div>
+          <div class="meta">
+            <h4 id="c4">Build Full Website using WordPress</h4>
+            <p class="muted">Coursera — Nov 2025 · Credential DXKKE56TXGUP</p>
+          </div>
+        </div>
+
+        <div class="card cert" aria-labelledby="c5">
+          <div class="badge" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></div>
+          <div class="meta">
+            <h4 id="c5">Fresher's Workshop on Debating</h4>
+            <p class="muted">RUET Debating Club — Jan 2026</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="container" aria-labelledby="journey-title">
+      <div class="section-title">
+        <h3 id="journey-title">Journey (Beyond Classroom)</h3>
+      </div>
+
+      <div class="journey-grid">
+        <div class="card">
+          <h4>YouTuber — Smarter Dotcom <span class="status" aria-hidden="true" style="margin-left:0.6rem;">Active</span></h4>
+          <p class="muted">Creating educational videos on data, electronics, and web development to help learners build practical skills.</p>
+        </div>
+
+        <div class="card">
+          <h4>Home Tutor (STEM)</h4>
+          <p class="muted">Private tutoring for school and college students in mathematics, physics, and programming.</p>
+        </div>
+
+        <div class="card">
+          <h4>RUET Debating Club Member</h4>
+          <p class="muted">Active participant in debates and public speaking events; mentoring new members.</p>
+        </div>
+
+        <div class="card">
+          <h4>Volunteering</h4>
+          <p class="muted">Campus volunteering and event organization to support student activities and workshops.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <div class="section-title">
+        <h3 id="contact-title">Contact</h3>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-item">
+          <div class="ci" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <p class="muted">shahariar0007@ruet.ac.bd</p>
+          </div>
+        </div>
+
+        <div class="card contact-item">
+          <div class="ci" aria-hidden="true"><i class="fa-brands fa-github"></i></div>
+          <div>
+            <h4>GitHub</h4>
+            <p class="muted"><a href="https://github.com/shahariar0007" target="_blank" rel="noopener noreferrer">github.com/shahariar0007</a></p>
+          </div>
+        </div>
+
+        <div class="card contact-item">
+          <div class="ci" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></div>
+          <div>
+            <h4>LinkedIn</h4>
+            <p class="muted"><a href="https://www.linkedin.com/in/md-shaharia-hossen-a42419374" target="_blank" rel="noopener noreferrer">md-shaharia-hossen</a></p>
+          </div>
+        </div>
+
+        <div class="card contact-item">
+          <div class="ci" aria-hidden="true"><i class="fa-brands fa-facebook"></i></div>
+          <div>
+            <h4>Facebook</h4>
+            <p class="muted"><a href="https://www.facebook.com/s.shahariar.10" target="_blank" rel="noopener noreferrer">s.shahariar.10</a></p>
+          </div>
+        </div>
+
+        <div class="card contact-item">
+          <div class="ci" aria-hidden="true"><i class="fa-brands fa-youtube"></i></div>
+          <div>
+            <h4>YouTube</h4>
+            <p class="muted"><a href="https://youtube.com/@SmarterDotcom" target="_blank" rel="noopener noreferrer">Smarter Dotcom</a></p>
+          </div>
+        </div>
+
+        <div class="card contact-item">
+          <div class="ci" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h4>Location</h4>
+            <p class="muted">Kazla, Rajshahi</p>
+          </div>
+        </div>
+
+        <div class="card contact-item">
+          <div class="ci" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <p class="muted">+8801321479121</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn" href="mailto:shahariar0007@ruet.ac.bd" aria-label="Write email to Shaharia" rel="noopener noreferrer">
+          <i class="fa-solid fa-envelope"></i> Write Email
+        </a>
+
+        <a class="btn ghost" href="https://github.com/shahariar0007" target="_blank" rel="noopener noreferrer" aria-label="Follow on GitHub">
+          <i class="fa-brands fa-github"></i> Follow
+        </a>
+      </div>
+    </section>
+
+    <footer role="contentinfo">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:center;gap:0.6rem;">
+          <span>© 2026 Md. Shaharia Hossen</span>
+          <span aria-hidden="true" style="color:var(--accent-dark);"><i class="fa-solid fa-heart"></i></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* THEME: remember preference in localStorage, respect prefers-color-scheme */
+    (function(){
+      const root = document.documentElement;
+      const body = document.body;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const storageKey = 'shaharia_theme';
+
+      function applyTheme(theme){
+        if(theme === 'light'){
+          body.classList.add('theme-light');
+          body.classList.remove('theme-dark');
+          themeIcon.className = 'fa-solid fa-sun';
+          themeIcon.setAttribute('title','Light mode');
+        } else {
+          body.classList.add('theme-dark');
+          body.classList.remove('theme-light');
+          themeIcon.className = 'fa-solid fa-moon';
+          themeIcon.setAttribute('title','Dark mode');
+        }
+      }
+
+      // initial
+      const saved = localStorage.getItem(storageKey);
+      if(saved){
+        applyTheme(saved);
+      } else {
+        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        applyTheme(prefersLight ? 'light' : 'dark');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const isLight = body.classList.contains('theme-light');
+        const next = isLight ? 'dark' : 'light';
+        applyTheme(next);
+        localStorage.setItem(storageKey, next);
+      });
+    })();
+
+    /* NAV: mobile toggle */
+    (function(){
+      const navToggle = document.getElementById('navToggle');
+      const primaryNav = document.getElementById('primaryNav');
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
+        if(primaryNav.style.display === 'flex'){
+          primaryNav.style.display = '';
+        } else {
+          primaryNav.style.display = 'flex';
+          primaryNav.style.flexDirection = 'column';
+          primaryNav.style.gap = '0.25rem';
+          primaryNav.style.background = 'transparent';
+          primaryNav.style.padding = '0.5rem';
+        }
+      });
+
+      // close nav on link click (mobile)
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.addEventListener('click', () => {
+          if(window.innerWidth <= 980){
+            primaryNav.style.display = '';
+            navToggle.setAttribute('aria-expanded','false');
+          }
+        });
+      });
+    })();
+
+    /* TYPING EFFECT */
+    (function(){
+      const phrases = [
+        "ETE Undergrad @ RUET",
+        "Data Analyst",
+        "YouTuber: Smarter Dotcom",
+        "Problem Solver",
+        "Debater & Tutor"
+      ];
+      const el = document.getElementById('typing');
+      const typingSpeed = 80;
+      const erasingSpeed = 40;
+      const delayBetween = 1400;
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function tick(){
+        const current = phrases[phraseIndex];
+        if(!isDeleting){
+          el.textContent = current.slice(0, ++charIndex);
+          if(charIndex === current.length){
+            isDeleting = true;
+            setTimeout(tick, delayBetween);
+            return;
+          }
+        } else {
+          el.textContent = current.slice(0, --charIndex);
+          if(charIndex === 0){
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+          }
+        }
+        setTimeout(tick, isDeleting ? erasingSpeed : typingSpeed);
+      }
+
+      // start after small delay for accessibility
+      setTimeout(tick, 600);
+    })();
+
+    /* ACTIVE NAV LINK ON SCROLL using IntersectionObserver */
+    (function(){
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const id = entry.target.id;
+          const link = document.querySelector('.nav-link[data-target="'+id+'"]');
+          if(entry.isIntersecting){
+            navLinks.forEach(n => n.classList.remove('active'));
+            if(link) link.classList.add('active');
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -40% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(s => observer.observe(s));
+    })();
+
+    /* Smooth keyboard focus for skip-to content (accessibility) */
+    (function(){
+      // ensure focus outlines visible when navigating via keyboard
+      function handleFirstTab(e) {
+        if (e.key === 'Tab') {
+          document.body.classList.add('user-is-tabbing');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+
+    /* Ensure external links open safely (already set target and rel) */
+    (function(){
+      // Add noopener noreferrer to any external anchors without it
+      document.querySelectorAll('a[target="_blank"]').forEach(a => {
+        if(!a.rel.includes('noopener')) a.rel = (a.rel + ' noopener').trim();
+        if(!a.rel.includes('noreferrer')) a.rel = (a.rel + ' noreferrer').trim();
+      });
+    })();
+
+    /* Reduce motion preference respect */
+    (function(){
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(prefersReduced){
+        // stop typing animation by clearing content and showing first phrase
+        const el = document.getElementById('typing');
+        if(el) el.textContent = "ETE Undergrad @ RUET";
+      }
+    })();
+  </script>
+</body>
+</html>
